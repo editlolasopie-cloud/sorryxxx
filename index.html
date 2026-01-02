@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgive Me, Puchki | Shriyan's Apology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-maroon: #800020;
+            --soft-blush: #F8E5E5;
+            --champagne-gold: #F7E7CE;
+            --warm-beige: #F5F5DC;
+            --light-gold: #D4AF37;
+            --dark-maroon: #5A001E;
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--soft-blush) 100%);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--deep-maroon);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--champagne-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(128, 0, 32, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--light-gold);
+        }
+
+        .music-player:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(128, 0, 32, 0.3);
+        }
+
+        .music-player i {
+            font-size: 24px;
+            color: var(--deep-maroon);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 30px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            animation: fadeInGlow 2s ease-out;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeInGlow {
+            0% { opacity: 0; text-shadow: 0 0 0px rgba(255, 255, 255, 0); }
+            100% { opacity: 1; text-shadow: 0 0 20px rgba(255, 255, 255, 0.8); }
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .apology-btn {
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            min-width: 150px;
+        }
+
+        #yes-btn {
+            background: linear-gradient(to right, var(--deep-maroon), var(--dark-maroon));
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 6px 20px rgba(128, 0, 32, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 25px rgba(128, 0, 32, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 6px 20px rgba(128, 0, 32, 0.4); }
+        }
+
+        #no-btn {
+            background: linear-gradient(to right, #666, #888);
+            color: white;
+            position: relative;
+            user-select: none;
+        }
+
+        #yes-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(128, 0, 32, 0.7);
+        }
+
+        /* Apology Letter Section */
+        .letter-section {
+            background: linear-gradient(var(--soft-blush), var(--warm-beige));
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .letter-section.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--light-gold), transparent);
+        }
+
+        .letter-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(128, 0, 32, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--champagne-gold);
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--deep-maroon), var(--light-gold));
+        }
+
+        .letter-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .letter-line {
+            opacity: 0;
+            transform: translateY(20px);
+            margin-bottom: 25px;
+            animation: revealLine 1.5s forwards;
+        }
+
+        @keyframes revealLine {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Love Generator Section */
+        .love-generator {
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--champagne-gold) 100%);
+            display: none;
+        }
+
+        .love-generator.active {
+            display: block;
+        }
+
+        .love-card {
+            max-width: 700px;
+            margin: 0 auto 50px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.1);
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid var(--light-gold);
+        }
+
+        .love-message {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--deep-maroon);
+            line-height: 1.7;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.8s ease;
+        }
+
+        .love-message.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .generate-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            background: linear-gradient(to right, var(--deep-maroon), var(--dark-maroon));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-family: 'Playfair Display', serif;
+            box-shadow: 0 6px 20px rgba(128, 0, 32, 0.3);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(128, 0, 32, 0.5);
+        }
+
+        /* Love Games Sections */
+        .game-section {
+            display: none;
+            background: linear-gradient(var(--soft-blush), var(--warm-beige));
+        }
+
+        .game-section.active {
+            display: block;
+        }
+
+        .game-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(128, 0, 32, 0.1);
+        }
+
+        .hearts-container {
+            min-height: 300px;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .floating-heart {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--deep-maroon);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            animation: floatHeart 6s infinite ease-in-out;
+        }
+
+        .floating-heart::before, .floating-heart::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--deep-maroon);
+            border-radius: 50%;
+        }
+
+        .floating-heart::before {
+            top: -25px;
+            left: 0;
+        }
+
+        .floating-heart::after {
+            top: 0;
+            left: 25px;
+        }
+
+        .floating-heart i {
+            color: white;
+            font-size: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .heart-message {
+            position: absolute;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            font-style: italic;
+            color: var(--deep-maroon);
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease;
+        }
+
+        .heart-message.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .choices-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .romantic-choice {
+            padding: 25px;
+            background: linear-gradient(to right, rgba(128, 0, 32, 0.05), rgba(212, 175, 55, 0.05));
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--deep-maroon);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .romantic-choice:hover {
+            transform: translateY(-5px);
+            border-color: var(--light-gold);
+            box-shadow: 0 10px 20px rgba(128, 0, 32, 0.1);
+        }
+
+        .choice-result {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(to right, var(--deep-maroon), var(--dark-maroon));
+            color: white;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .choice-result.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Promise Section */
+        .promise-section {
+            background: linear-gradient(135deg, var(--deep-maroon) 0%, var(--dark-maroon) 100%);
+            color: white;
+            display: none;
+        }
+
+        .promise-section.active {
+            display: block;
+        }
+
+        .promise-title {
+            color: var(--champagne-gold);
+        }
+
+        .promise-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .promise-text {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .floating-particle {
+            position: absolute;
+            background: var(--light-gold);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(to right, #222, #444);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+
+        .footer.active {
+            display: block;
+        }
+
+        .footer-text {
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--champagne-gold);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .apology-btn {
+                padding: 15px 35px;
+                font-size: 1.2rem;
+                min-width: 130px;
+            }
+            
+            .letter-container, .love-card, .game-container {
+                padding: 30px 20px;
+            }
+            
+            .letter-content, .promise-text {
+                font-size: 1.2rem;
+            }
+            
+            .love-message {
+                font-size: 1.3rem;
+            }
+            
+            .romantic-choice {
+                padding: 20px;
+                font-size: 1.2rem;
+            }
+            
+            .music-player {
+                width: 45px;
+                height: 45px;
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .button-container {
+                gap: 15px;
+            }
+            
+            .apology-btn {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+                min-width: 110px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .generate-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .letter-line {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Music Player -->
+    <div class="music-player" id="musicToggle">
+        <i class="fas fa-music"></i>
+        <audio id="backgroundMusic" loop>
+            <source src="yours.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Forgive Me, Puchki</h1>
+            <div class="button-container">
+                <button class="apology-btn" id="yes-btn">Yes</button>
+                <button class="apology-btn" id="no-btn">No</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apology Letter Section -->
+    <section class="letter-section" id="letterSection">
+        <div class="container">
+            <h2 class="section-title">From My Heart to Yours</h2>
+            <div class="letter-container">
+                <div class="letter-content" id="letterContent">
+                    <!-- Letter content will be added by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Generator Section -->
+    <section class="love-generator" id="loveGenerator">
+        <div class="container">
+            <h2 class="section-title">Shriyan's Love Generator For You</h2>
+            <div class="love-card">
+                <div class="love-message" id="loveMessage">Click the button to receive love</div>
+            </div>
+            <button class="generate-btn" id="generateLoveBtn">Generate More Love</button>
+        </div>
+    </section>
+
+    <!-- Love Game 1: Catch the Love -->
+    <section class="game-section" id="catchLoveGame">
+        <div class="container">
+            <h2 class="section-title">Catch the Love</h2>
+            <div class="game-container">
+                <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem; color: var(--deep-maroon);">
+                    Tap on the floating hearts to reveal loving messages
+                </p>
+                <div class="hearts-container" id="heartsContainer">
+                    <!-- Hearts will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Game 2: Choose Our Forever -->
+    <section class="game-section" id="chooseForeverGame">
+        <div class="container">
+            <h2 class="section-title">Choose Our Forever</h2>
+            <div class="game-container">
+                <div class="choices-container">
+                    <div class="romantic-choice" data-choice="1">Hold hands forever</div>
+                    <div class="romantic-choice" data-choice="2">Grow old together</div>
+                    <div class="romantic-choice" data-choice="3">Support each other always</div>
+                    <div class="romantic-choice" data-choice="4">Share every dream and hope</div>
+                </div>
+                <div class="choice-result" id="choiceResult">
+                    Every choice leads to the same destination: <strong>Us</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promise Section -->
+    <section class="promise-section" id="promiseSection">
+        <div class="container">
+            <h2 class="section-title">My Promise to You</h2>
+            <div class="promise-container">
+                <div class="promise-text">
+                    I promise to always listen before reacting, to understand your heart before speaking, 
+                    to cherish your feelings as my own, and to love you unconditionally through every moment. 
+                    I will be more patient, more kind, and more attentive to the wonderful person you are.
+                </div>
+                <div class="promise-text">
+                    No matter what challenges we face, I will always choose us. I will choose to communicate with love, 
+                    to resolve with compassion, and to grow together with respect and admiration.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-text">Always Yours, Shriyan</div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const letterSection = document.getElementById('letterSection');
+        const loveGenerator = document.getElementById('loveGenerator');
+        const catchLoveGame = document.getElementById('catchLoveGame');
+        const chooseForeverGame = document.getElementById('chooseForeverGame');
+        const promiseSection = document.getElementById('promiseSection');
+        const footer = document.getElementById('footer');
+        const letterContent = document.getElementById('letterContent');
+        const loveMessage = document.getElementById('loveMessage');
+        const generateLoveBtn = document.getElementById('generateLoveBtn');
+        const heartsContainer = document.getElementById('heartsContainer');
+        const choiceResult = document.getElementById('choiceResult');
+        const musicToggle = document.getElementById('musicToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        
+        // Apology letter lines
+        const letterLines = [
+            "My Dearest Puchki,",
+            "",
+            "I am writing this with a heart full of regret and love. I am deeply sorry for scolding you earlier. My words were thoughtless and hurtful, and I regret them more than I can express.",
+            "",
+            "You are the most precious person in my life, and the thought that I've caused you pain breaks my heart. I never want to be the source of your sadness or make you feel anything less than cherished and adored.",
+            "",
+            "In that moment, I forgot what truly matters - your feelings, our connection, and the incredible love we share. I was wrong to react with frustration instead of understanding, with haste instead of patience.",
+            "",
+            "I promise to do better. To listen more carefully, to speak more gently, and to always choose kindness, even in difficult moments. I will work on my patience and communication, so I never again make you feel the way I did today.",
+            "",
+            "Please know that my love for you is unconditional and everlasting. You mean everything to me, and I will spend every day making sure you feel safe, valued, and deeply loved.",
+            "",
+            "With all my heart and a sincere apology,",
+            "Shriyan"
+        ];
+        
+        // Love messages for the generator
+        const loveMessages = [
+            "My love for you is deeper than any ocean and brighter than the brightest star.",
+            "Every moment with you is a treasure I'll cherish forever.",
+            "Your smile is my favorite sight, and your happiness is my greatest goal.",
+            "I'm sorry for my mistake, and I promise to be the man you deserve.",
+            "You complete me in ways I never knew were possible.",
+            "My heart beats only for you, today and always.",
+            "I will spend a lifetime making you feel as special as you truly are.",
+            "You are my home, my peace, and my greatest love story.",
+            "Even when we disagree, my love for you never wavers.",
+            "I'm blessed to have you in my life, and I'll never take that for granted.",
+            "Your love has transformed me into a better person.",
+            "I promise to be your safe place, your comfort, and your biggest supporter.",
+            "Every day with you is a beautiful chapter in our story.",
+            "I love you more than words could ever express.",
+            "You are the reason I believe in forever.",
+            "My commitment to you is unbreakable and eternal.",
+            "I will always choose us, no matter what challenges we face.",
+            "Your heart is the most precious gift I've ever received.",
+            "I'm endlessly grateful for your patience and love.",
+            "With you, I've found my forever and my always."
+        ];
+        
+        // Heart messages for the Catch the Love game
+        const heartMessages = [
+            "You're incredibly beautiful",
+            "Your laughter is my favorite sound",
+            "I adore everything about you",
+            "You make me a better person",
+            "My heart smiles when you're near",
+            "You're my dream come true",
+            "I'm so lucky to have you",
+            "Your kindness inspires me",
+            "I fall for you more every day",
+            "You're my perfect match"
+        ];
+        
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start playing background music
+            backgroundMusic.volume = 0.3;
+            backgroundMusic.play().catch(e => {
+                console.log("Autoplay prevented. User interaction required.");
+            });
+            
+            // Create floating particles in promise section
+            createFloatingParticles();
+            
+            // Initialize the apology letter
+            initializeLetter();
+            
+            // Initialize the hearts for Catch the Love game
+            initializeHearts();
+        });
+        
+        // Music toggle functionality
+        musicToggle.addEventListener('click', function() {
+            const icon = musicToggle.querySelector('i');
+            if (backgroundMusic.paused) {
+                backgroundMusic.play();
+                icon.classList.remove('fa-play');
+                icon.classList.add('fa-music');
+            } else {
+                backgroundMusic.pause();
+                icon.classList.remove('fa-music');
+                icon.classList.add('fa-play');
+            }
+        });
+        
+        // No button behavior - moves away when clicked or hovered
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', moveNoButton);
+        
+        function moveNoButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.max(20, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(20, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transition = 'all 0.8s ease';
+            
+            // Add a slight rotation for more playful effect
+            noBtn.style.transform = `rotate(${Math.random() * 20 - 10}deg)`;
+        }
+        
+        // Yes button functionality
+        yesBtn.addEventListener('click', function() {
+            // Show letter section
+            letterSection.classList.add('active');
+            
+            // Scroll to letter section
+            setTimeout(() => {
+                letterSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // After showing letter, show love generator
+                setTimeout(() => {
+                    loveGenerator.classList.add('active');
+                    loveGenerator.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // After love generator, show first game
+                    setTimeout(() => {
+                        catchLoveGame.classList.add('active');
+                        catchLoveGame.scrollIntoView({ behavior: 'smooth' });
+                        
+                        // After first game, show second game
+                        setTimeout(() => {
+                            chooseForeverGame.classList.add('active');
+                            chooseForeverGame.scrollIntoView({ behavior: 'smooth' });
+                            
+                            // After second game, show promise section
+                            setTimeout(() => {
+                                promiseSection.classList.add('active');
+                                promiseSection.scrollIntoView({ behavior: 'smooth' });
+                                
+                                // Finally show footer
+                                setTimeout(() => {
+                                    footer.classList.add('active');
+                                    footer.scrollIntoView({ behavior: 'smooth' });
+                                }, 1500);
+                            }, 1500);
+                        }, 1500);
+                    }, 1500);
+                }, 3000); // Longer delay to allow letter to be read
+            }, 500);
+        });
+        
+        // Initialize the apology letter with line-by-line animation
+        function initializeLetter() {
+            letterLines.forEach((line, index) => {
+                const lineElement = document.createElement('div');
+                lineElement.className = 'letter-line';
+                lineElement.textContent = line;
+                
+                // Set animation delay for each line
+                lineElement.style.animationDelay = `${index * 0.5}s`;
+                
+                letterContent.appendChild(lineElement);
+            });
+        }
+        
+        // Love Generator functionality
+        let lastMessageIndex = -1;
+        
+        generateLoveBtn.addEventListener('click', function() {
+            // Get a random message different from the last one
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * loveMessages.length);
+            } while (randomIndex === lastMessageIndex && loveMessages.length > 1);
+            
+            lastMessageIndex = randomIndex;
+            
+            // Fade out current message
+            loveMessage.classList.remove('active');
+            
+            // Change message and fade in
+            setTimeout(() => {
+                loveMessage.textContent = loveMessages[randomIndex];
+                loveMessage.classList.add('active');
+            }, 300);
+        });
+        
+        // Initialize hearts for Catch the Love game
+        function initializeHearts() {
+            // Clear existing hearts
+            heartsContainer.innerHTML = '';
+            
+            // Create 10 floating hearts
+            for (let i = 0; i < 10; i++) {
+                createFloatingHeart(i);
+            }
+        }
+        
+        function createFloatingHeart(index) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            
+            // Random position within container
+            const containerWidth = heartsContainer.offsetWidth - 60;
+            const containerHeight = heartsContainer.offsetHeight - 60;
+            
+            const randomX = Math.floor(Math.random() * containerWidth);
+            const randomY = Math.floor(Math.random() * containerHeight);
+            
+            heart.style.left = `${randomX}px`;
+            heart.style.top = `${randomY}px`;
+            
+            // Random animation delay and duration
+            const animationDelay = Math.random() * 5;
+            const animationDuration = 4 + Math.random() * 4;
+            
+            heart.style.animationDelay = `${animationDelay}s`;
+            heart.style.animationDuration = `${animationDuration}s`;
+            
+            // Add heart icon
+            const heartIcon = document.createElement('i');
+            heartIcon.className = 'fas fa-heart';
+            heart.appendChild(heartIcon);
+            
+            // Add click/tap event
+            heart.addEventListener('click', function() {
+                showHeartMessage(this, index);
+            });
+            
+            // For touch devices
+            heart.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                showHeartMessage(this, index);
+            });
+            
+            heartsContainer.appendChild(heart);
+        }
+        
+        function showHeartMessage(heartElement, index) {
+            // Get a random message
+            const messageIndex = index % heartMessages.length;
+            const message = heartMessages[messageIndex];
+            
+            // Create message element if it doesn't exist
+            let messageElement = heartElement.querySelector('.heart-message');
+            if (!messageElement) {
+                messageElement = document.createElement('div');
+                messageElement.className = 'heart-message';
+                heartElement.appendChild(messageElement);
+            }
+            
+            // Set message and position
+            messageElement.textContent = message;
+            messageElement.style.top = '-80px';
+            messageElement.style.left = '50%';
+            messageElement.style.transform = 'translateX(-50%)';
+            
+            // Show message
+            messageElement.classList.add('show');
+            
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                messageElement.classList.remove('show');
+            }, 3000);
+            
+            // Add burst animation to heart
+            heartElement.style.transform = 'scale(1.5)';
+            heartElement.style.opacity = '0.5';
+            
+            // Reset heart after animation
+            setTimeout(() => {
+                heartElement.style.transform = '';
+                heartElement.style.opacity = '';
+                
+                // Move heart to new position
+                const containerWidth = heartsContainer.offsetWidth - 60;
+                const containerHeight = heartsContainer.offsetHeight - 60;
+                
+                const randomX = Math.floor(Math.random() * containerWidth);
+                const randomY = Math.floor(Math.random() * containerHeight);
+                
+                heartElement.style.left = `${randomX}px`;
+                heartElement.style.top = `${randomY}px`;
+            }, 500);
+        }
+        
+        // Choose Our Forever game functionality
+        const romanticChoices = document.querySelectorAll('.romantic-choice');
+        
+        romanticChoices.forEach(choice => {
+            choice.addEventListener('click', function() {
+                // Show the result
+                choiceResult.classList.add('show');
+                
+                // Scroll to result
+                setTimeout(() => {
+                    choiceResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            });
+            
+            // For touch devices
+            choice.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                this.click();
+            });
+        });
+        
+        // Create floating particles for promise section
+        function createFloatingParticles() {
+            const promiseSection = document.getElementById('promiseSection');
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                
+                // Random size between 2px and 8px
+                const size = 2 + Math.random() * 6;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation
+                const duration = 10 + Math.random() * 20;
+                const delay = Math.random() * 5;
+                particle.style.animation = `floatParticle ${duration}s infinite ${delay}s linear`;
+                
+                // Add to promise section
+                promiseSection.appendChild(particle);
+            }
+            
+            // Add keyframes for particle animation
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = `
+                @keyframes floatParticle {
+                    0% {
+                        transform: translateY(0) translateX(0);
+                        opacity: 0.4;
+                    }
+                    25% {
+                        transform: translateY(-20px) translateX(10px);
+                        opacity: 0.6;
+                    }
+                    50% {
+                        transform: translateY(-40px) translateX(0);
+                        opacity: 0.4;
+                    }
+                    75% {
+                        transform: translateY(-20px) translateX(-10px);
+                        opacity: 0.6;
+                    }
+                    100% {
+                        transform: translateY(0) translateX(0);
+                        opacity: 0.4;
+                    }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+        }
+        
+        // Handle responsive behavior for hearts on resize
+        window.addEventListener('resize', function() {
+            // Reinitialize hearts for catch the love game if section is active
+            if (catchLoveGame.classList.contains('active')) {
+                initializeHearts();
+            }
+        });
+    </script>
+</body>
+</html>
